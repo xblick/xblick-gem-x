@@ -10,10 +10,10 @@ tall, score over --min-score), matched to the persons of the frames before by th
 per person); GEM-X's body of each (one batch); each body moved along its ray until its visible surface lies on the
 measured depth (depth.py; ``--no-depth-fit``: GEM-X's monocular distance as it is).
 
-Published per camera, stamped as the frame: ``--bodies-key`` (default ``<CAMERA>/<node>/bodies``; ``{camera}`` and
-``{node}`` are filled in), JSON as xblick-azure-kinect's bodies (skeleton.py: model K4ABT_BODY_32, positions in mm
-in the colour camera's frame; also each body's SOMA joints and its depth fit). With ``--bodies-key {camera}/bodies``
-it stands in for the Azure Kinect's tracker for its readers (Durchblick's Rerun bridge, ...): run one of the two.
+Published per camera, stamped as the frame, on the key of ours ``xblick/<domain>/`` and ``--bodies-key`` (default
+``<CAMERA>/<node>/bodies``; ``{camera}`` and ``{node}`` are filled in), JSON as xblick-azure-kinect's bodies
+(skeleton.py: model K4ABT_BODY_32, positions in mm in the colour camera's frame; also each body's SOMA joints and its
+depth fit). With ``--bodies-key {camera}/bodies`` it stands in for the Azure Kinect's tracker for its readers (Durchblick's Rerun bridge, ...): run one of the two.
 
 Weights (weights.py; in the node's cache directory ~/.cache/xblick/gem-x, or --weights-dir): missing ones are downloaded
 at the start, before the models load; --no-download ends the node instead. ``xblick-gem-x --download-only`` only
@@ -29,10 +29,9 @@ import time
 from dataclasses import dataclass
 
 import numpy as np
-import zenoh
 from xblick import mps, node, topics
 from xblick import weights as xblick_weights
-from xblick.camera import CountedPublisher, check_local
+from xblick.camera import JsonPublisher, check_local
 from xblick.rgbd import CameraSpec, FramePreparer, RGBDInputs
 from xblick.session import add_arguments, open_from_args
 
@@ -76,7 +75,8 @@ def main(argv=None) -> int:
                         help="CAMERA[:color=NAME][:depth=NAME] (repeated)")
     parser.add_argument("--node", default=NODE)
     parser.add_argument("--bodies-key", default="{camera}/{node}/bodies",
-                        help="where the bodies go ({camera}/bodies: in the Azure Kinect tracker's place)")
+                        help="where the bodies go, below xblick/<domain>/ ({camera}/bodies: in the Azure Kinect "
+                             "tracker's place)")
     parser.add_argument("--no-depth-fit", action="store_true", help="GEM-X's monocular distance, not fitted")
     parser.add_argument("--autocast", choices=["bfloat16", "none"], default="bfloat16")
     parser.add_argument("--detector-device", choices=["cuda", "cpu"], default="cuda",
@@ -174,9 +174,9 @@ def main(argv=None) -> int:
         report.watch(inputs)
         # the attachment (seq, publish_ns) as every Durchblick sample has it: the bodies' age at send
         cameras.append(Camera(spec, inputs, FramePreparer(device),
-                              CountedPublisher(session, key, zenoh.Encoding.APPLICATION_JSON, source="gem-x"),
+                              JsonPublisher(session, key, source="gem-x"),
                               Tracker(), report))
-        print(f"xblick-gem-x: {spec} -> {key}", flush=True)
+        print(f"xblick-gem-x: {spec} -> {cameras[-1].publisher.key}", flush=True)
 
     def process(camera: Camera, frame, stamp: int):
         started = time.monotonic()

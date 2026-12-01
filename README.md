@@ -21,8 +21,8 @@ The node publishes one message per processed frame and camera. The message has t
 
 | Topic | Message type | Content |
 | --- | --- | --- |
-| `<camera>/gem_x/bodies` | JSON, the layout of xblick-azure-kinect's bodies | model `K4ABT_BODY_32`: per body an id and 32 joints in mm in the frame of the colour camera. Each body also has `soma77_mm` with all 77 SOMA joints and `depth_fit` with the result of the depth fit. |
-| `<camera>/diagnostics` | `diagnostic_msgs/DiagnosticArray` | status `gem_x` once per second: frames per second, bodies per frame, ms per frame, the streams in use |
+| `xblick/<domain>/<camera>/gem_x/bodies` | JSON on a key of ours, the layout of xblick-azure-kinect's bodies | model `K4ABT_BODY_32`: per body an id and 32 joints in mm in the frame of the colour camera. Each body also has `soma77_mm` with all 77 SOMA joints and `depth_fit` with the result of the depth fit. |
+| `/diagnostics` | `diagnostic_msgs/DiagnosticArray` | status `gem_x` once per second: frames per second, bodies per frame, ms per frame, the streams in use |
 
 `--bodies-key` changes the topic of the bodies, and `--node` changes the `gem_x` part. `xblick rerun` draws the
 bodies as skeletons in 3D and over the colour stream.

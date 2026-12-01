@@ -1,7 +1,7 @@
 """The skeletons: GEM-X's 77 SOMA joints (``SOMA77``: the SOMA 0.3.3 rig's joints without its root and its twist
 joints, in the rig's order; ``check_soma77`` compares with the rig) and their mapping to xblick-azure-kinect's body
 tracking (pose model K4ABT_BODY_32), so that this node's bodies go wherever the Azure Kinect's go: the
-same JSON on ``<camera>/<node>/bodies``.
+same JSON on ``xblick/<domain>/<camera>/<node>/bodies``.
 
 The mapping is by anatomy. SOMA has no nose and no ears: the nose is placed between the eyes and 4 cm ahead of them
 (away from the head joint), the ears 7.5 cm out from the head joint along the eyes' axis, with confidence 1 (the

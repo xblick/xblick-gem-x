@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 (prepared, not released)
+
+### Changed
+
+- Durchblick 0.6 (`xblick>=0.6,<0.7`): every topic is in the format of ROS 2 Lyrical on `rmw_zenoh`, and a node of
+  0.6 exchanges no data with programs of 0.5. The status goes to ROS's `/diagnostics` with the camera as its
+  `hardware_id` (was `<camera>/diagnostics`).
+- The bodies stay JSON, now on a key of ours below the ROS domain: `xblick/<domain>/` and `--bodies-key` (default
+  `xblick/<domain>/<camera>/<node>/bodies`; was `<camera>/<node>/bodies`), through the core's `JsonPublisher` (0.5's
+  `CountedPublisher` with a JSON encoding is no topic in 0.6). With `--bodies-key {camera}/bodies` the readers of the
+  Azure Kinect tracker's bodies (xblick-armarx's BodyWriter, Durchblick's Rerun bridge) must read the same 0.6 key.
+
 ## 0.2.6 (2026-11-18)
 
 The Durchblick core 0.5.14.
