@@ -12,6 +12,40 @@
   `CountedPublisher` with a JSON encoding is no topic in 0.6). With `--bodies-key {camera}/bodies` the readers of the
   Azure Kinect tracker's bodies (xblick-armarx's BodyWriter, Durchblick's Rerun bridge) must read the same 0.6 key.
 
+## 0.2.8 (2026-11-19)
+
+Bodies from a colour stream alone, for a first result without a camera with depth.
+
+### Added
+
+- `--no-depth`: the node reads the colour stream alone (a camera is `CAMERA[:color=NAME]`; a `depth=` in it is an
+  error) and subscribes to no depth stream. The bodies are GEM-X's as it estimates them from the image and the
+  intrinsics, never fitted to a depth: every `depth_fit` is null, and the message has `"depth": "none"`. The node
+  works at the colour stream's resolution. `--no-depth` and `--no-depth-fit` exclude each other. Without
+  `--no-depth` the node needs the depth stream as before, and its messages have no `depth` field.
+
+### Changed
+
+- README: the first start is a video with `--no-depth` and `xblick rerun`; the camera with depth follows as the
+  full mode. docs/design.md: what changes without depth, the new message field, the option, the tests.
+
+## 0.2.7 (2026-11-19)
+
+An installation that a beginner can follow from the README alone.
+
+### Changed
+
+- The README's installation is a numbered path: the prerequisites with their install commands, the node with
+  `uv tool install`, the core's command with one line for every node
+  (`uv tool install "xblick[rerun,video,cam]>=0.5,<0.6"`), and a first start. The clone with `tools/setup.sh` stays
+  the second way.
+- `tools/setup.sh --help` describes the script and its options and ends. Before, it ran the setup.
+- `tools/setup.sh` checks its prerequisites first. Without git or uv it stops and prints the command that installs
+  them. On a PC other than Linux on x86-64, for which the core has no wheels, it stops at once.
+- Before its downloads, `tools/setup.sh` lists what it downloads, with the sizes and the licences.
+- `tools/setup.sh` says when it finds no NVIDIA GPU with driver 580 or newer, which the node needs to start, and
+  goes on (`--download-only` needs no GPU). It refuses an unknown option; before, it ignored every option.
+
 ## 0.2.6 (2026-11-18)
 
 The Durchblick core 0.5.14.
