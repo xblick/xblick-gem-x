@@ -19,7 +19,8 @@ and every body's ``depth_fit`` is null. Without the option the node needs the de
 Published per camera, stamped as the frame, on the key of ours ``xblick/<domain>/`` and ``--bodies-key`` (default
 ``<CAMERA>/<node>/bodies``; ``{camera}`` and ``{node}`` are filled in), JSON as xblick-azure-kinect's bodies
 (skeleton.py: model K4ABT_BODY_32, positions in mm in the colour camera's frame; also each body's SOMA joints and its
-depth fit). With ``--bodies-key {camera}/bodies`` it stands in for the Azure Kinect's tracker for its readers (Durchblick's Rerun bridge, ...): run one of the two.
+depth fit). With ``--bodies-key {camera}/bodies`` it stands in for the Azure Kinect's tracker for its readers
+(Durchblick's Rerun bridge, ...): run one of the two.
 
 Weights (weights.py; in the node's cache directory ~/.cache/xblick/gem-x, or --weights-dir): missing ones are downloaded
 at the start, before the models load; --no-download ends the node instead. ``xblick-gem-x --download-only`` only
